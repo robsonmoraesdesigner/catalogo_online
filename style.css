@@ -1,0 +1,493 @@
+/* Importação da Fonte e Definição de Variáveis */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* 
+ * NOVA PALETA DE CORES - UX/UI Improvement 
+ * Tons mais suaves e sofisticados para uma loja feminina.
+*/
+:root {
+    --primary-color: #D9AAB7; /* Rosa queimado suave */
+    --primary-color-darker: #C78C9B; /* Tom mais escuro para hover */
+    --secondary-color: #8A817C; /* Cinza quente para texto secundário */
+    --danger-color: #dc3545;
+    --light-color: #FDFCFB; /* Off-white para fundos */
+    --dark-color: #463F3A; /* Cinza escuro para texto principal */
+    --body-bg: #F4E9E7; /* Fundo bege/rosado muito claro */
+    --shadow: 0 8px 25px rgba(0, 0, 0, 0.07);
+    --border-radius: 10px;
+}
+
+/* Estilos Gerais */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background-color: var(--body-bg);
+    color: var(--dark-color);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container {
+    display: flex;
+    flex: 1;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+main {
+    flex: 3;
+    /* padding-right removido pois a sacola não está mais ao lado */
+}
+
+/* Cabeçalho e Busca */
+header {
+    background-color: var(--light-color);
+    padding: 20px 40px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    margin: 0;
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+.search-container {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.search-container input[type="text"] {
+    width: 50%;
+    padding: 12px 20px;
+    border: 1px solid #e0e0e0;
+    border-radius: var(--border-radius) 0 0 var(--border-radius);
+    transition: all 0.3s ease;
+    border-right: none; /* Remove a borda direita para unir ao botão */
+}
+
+#search-button {
+    padding: 12px 20px;
+    border: 1px solid #e0e0e0;
+    background-color: var(--light-color);
+    cursor: pointer;
+    border-radius: 0 var(--border-radius) var(--border-radius) 0;
+    transition: background-color 0.3s ease;
+    color: var(--primary-color);
+    font-size: 1em;
+}
+
+#search-button:hover {
+    background-color: #e9ecef;
+}
+
+.search-container input[type="text"]:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(217, 170, 183, 0.3);
+}
+
+/* Ícones do Cabeçalho */
+.header-icons {
+    position: relative;
+}
+
+#bag-icon-container {
+    cursor: pointer;
+    font-size: 1.8em;
+    color: var(--dark-color);
+    position: relative;
+}
+
+#bag-item-count {
+    position: absolute;
+    top: -8px;
+    right: -12px;
+    background-color: var(--primary-color);
+    color: white;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    font-size: 0.6em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 600;
+}
+
+/* Banner Rotativo */
+.banner {
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.banner img.active {
+    opacity: 1;
+}
+
+/* Grid de Produtos */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.product-card {
+    background-color: var(--light-color);
+    border: 1px solid #e9ecef;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+    position: relative; /* Necessário para o posicionamento do botão */
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+/* UX/UI Improvement: Overlay e botão aparecem no hover */
+.product-card img {
+    width: 100%;
+    height: 280px; /* Imagem um pouco maior */
+    object-fit: cover;
+    transition: opacity 0.4s ease;
+}
+
+.product-card:hover img {
+    opacity: 0.85;
+}
+
+.product-card .product-info {
+    padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* Alinha itens ao topo */
+}
+
+.product-card h3 {
+    font-size: 1.1em;
+    margin: 0 0 10px;
+    font-weight: 600;
+    color: var(--dark-color);
+}
+
+.product-card .description {
+    font-size: 0.9em;
+    color: var(--secondary-color);
+    margin-bottom: 15px;
+    transition: opacity 0.3s ease; /* Apenas transição de opacidade, sem transform */
+    flex-grow: 1; /* Ocupa espaço para alinhar o preço embaixo */
+}
+
+.product-card .price {
+    /* UX/UI Improvement: Preço sempre visível, sem transform no hover */
+    font-size: 1.4em;
+    font-weight: 700;
+    color: var(--dark-color);
+    margin-top: auto; /* Empurra o preço para o final do flex container */
+    transition: transform 0.4s ease, opacity 0.4s ease; /* Adiciona transição ao preço */
+    padding-bottom: 10px; /* Espaço extra embaixo */
+}
+
+.product-card .add-to-bag {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 15px 20px; /* Padding ajustado para o tamanho ideal do botão */
+    cursor: pointer;
+    width: 85%;
+    font-size: 1em;
+    border-radius: var(--border-radius);
+    transition: background-color 0.3s, transform 0.2s;
+    font-weight: 600;
+}
+
+.product-card .add-to-bag:hover {
+    background-color: var(--primary-color-darker);
+}
+
+/* UX/UI Improvement: Botão aparece no hover do card */
+.product-card .add-to-bag {
+    position: absolute;
+    bottom: 20px; /* Posição final do botão, dentro do espaço criado */
+    left: 50%;
+    transform: translateX(-50%) translateY(10px); /* Começa um pouco para baixo */
+    opacity: 0;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    pointer-events: none; /* Não clicável quando invisível */
+    width: calc(100% - 40px); /* Largura com padding */
+}
+
+.product-card .product-info {
+    padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    transition: padding-bottom 0.3s ease; /* Adiciona transição para expansão suave */
+}
+
+/* UX/UI Improvement: Ao passar o mouse, o card expande para baixo */
+.product-card:hover .product-info {
+    padding-bottom: 60px; /* Aumenta o padding para criar espaço para o botão */
+}
+
+.product-card:hover .description {
+    /* A descrição permanece visível e em sua posição */
+    opacity: 1;
+}
+
+/* Sacola de Compras */
+.shopping-bag {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 350px;
+    height: 100%;
+    background-color: var(--light-color);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    z-index: 1100;
+    transform: translateX(100%);
+    transition: transform 0.4s ease-in-out;
+    box-sizing: border-box;
+}
+
+.shopping-bag.open {
+    transform: translateX(0);
+    box-shadow: -5px 0 25px rgba(0,0,0,0.15);
+}
+
+.product-card:hover .add-to-bag {
+    transform: translateX(-50%) translateY(0); /* Sobe para a posição final */
+    opacity: 1;
+    pointer-events: auto; /* Torna-se clicável */
+}
+
+.bag-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+
+.shopping-bag h2 {
+    margin-top: 0;
+    margin-bottom: 0;
+    font-size: 1.4em;
+}
+
+#close-bag-button {
+    background: none;
+    border: none;
+    font-size: 2.5em;
+    cursor: pointer;
+    color: var(--secondary-color);
+    line-height: 1;
+}
+
+#close-bag-button:hover {
+    color: var(--dark-color);
+}
+
+#bag-items {
+    list-style: none;
+    padding: 0;
+    flex-grow: 1;
+}
+
+#bag-items li {
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+#bag-items li span:first-child {
+    flex-grow: 1;
+}
+
+/* Botão de remover item da sacola */
+.remove-item {
+    background: none;
+    border: none;
+    color: var(--danger-color);
+    cursor: pointer;
+    font-size: 1.5em;
+    line-height: 1;
+    padding: 0 5px;
+}
+
+.remove-item:hover {
+    color: #a71d2a;
+}
+
+/* Mensagem de sacola vazia */
+.bag-empty-message {
+    text-align: center;
+    color: var(--secondary-color);
+    padding: 40px 0;
+    font-style: italic;
+}
+
+.bag-total {
+    text-align: right;
+    font-size: 1.2em;
+    font-weight: bold;
+    margin-top: 20px;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+}
+
+#send-whatsapp {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 15px;
+    width: 100%;
+    border-radius: var(--border-radius);
+    font-size: 1.1em;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background-color 0.3s;
+    font-weight: 600;
+}
+
+#send-whatsapp:hover {
+    background-color: var(--primary-color-darker);
+}
+
+/* Rodapé */
+footer {
+    background-color: var(--primary-color); /* Alterado para a cor primária (rosa) */
+    color: var(--light-color); /* Mantém o texto claro para contraste */
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 30px;
+}
+
+.social-media h3 {
+    margin: 0 0 15px 0;
+    font-weight: 400;
+    font-size: 1.2em;
+}
+
+.social-media a {
+    color: var(--light-color);
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 1.8em;
+    transition: color 0.3s;
+}
+
+.social-media a:hover {
+    color: white; /* Altera a cor do hover para branco para ser visível no fundo rosa */
+}
+
+/* Responsividade */
+@media (max-width: 992px) {
+    .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 20px;
+    }
+
+    .banner {
+        height: 250px;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        padding: 15px 20px;
+        gap: 15px;
+    }
+
+    .search-container {
+        width: 100%;
+        order: 2; /* Mover a busca para baixo do título */
+    }
+
+    .search-container input[type="text"] {
+        width: 80%;
+    }
+
+    .header-icons {
+        position: absolute;
+        top: 22px;
+        right: 20px;
+    }
+
+    .banner {
+        height: 200px;
+    }
+}
+
+@media (max-width: 576px) {
+    body {
+        font-size: 14px;
+    }
+    .container {
+        padding: 15px 20px;
+    }
+    .search-container input[type="text"] {
+        width: 90%;
+        padding: 10px 15px;
+    }
+    .shopping-bag {
+        width: 100%;
+    }
+
+    .product-card .price {
+        font-size: 1.2em;
+    }
+
+    .product-card .add-to-bag {
+        padding: 10px 15px;
+    }
+
+    footer {
+        padding: 20px;
+    }
+
+    .social-media a {
+        font-size: 1.5em;
+        margin: 0 10px;
+    }
+}

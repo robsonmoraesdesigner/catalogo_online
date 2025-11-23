@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo Online</title>
+    
+    <!-- Google Fonts e Font Awesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Link para o arquivo CSS externo -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ 
+    <header>
+        <h1>Lane Conceito</h1>
+        <div class="search-container">
+            <input type="text" id="search-input" placeholder="O que você procura?">
+            <button id="search-button" aria-label="Buscar"><i class="fas fa-search"></i></button>
+        </div>
+        <div class="header-icons">
+            <div id="bag-icon-container">
+                <i class="fas fa-shopping-bag"></i>
+                <span id="bag-item-count" aria-live="polite">0</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container"> 
+        <main>
+            <section class="banner">
+                <!-- As imagens do banner serão carregadas aqui via JavaScript -->
+            </section>
+
+            <section class="product-grid">
+                <!-- Os produtos serão carregados aqui via JavaScript -->
+                <p>Carregando produtos...</p>
+
+            </section>
+        </main>
+    </div>
+
+    <aside class="shopping-bag">
+        <div class="bag-header">
+            <h2>Sacola de Compras</h2>
+            <button id="close-bag-button" aria-label="Fechar sacola">&times;</button>
+        </div>
+        <ul id="bag-items">
+            <!-- Itens da sacola aparecerão aqui -->
+        </ul>
+        <div class="bag-total">
+            Total: <span id="total-price">R$ 0,00</span>
+        </div>
+        <button id="send-whatsapp">Enviar Pedido via WhatsApp</button>
+    </aside>
+ 
+    <footer>
+        <div class="social-media">
+            <h3>Nossas Redes Sociais</h3>
+            <a href="https://www.instagram.com/laneconceito.oficial/" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/laneconceito.oficial/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.instagram.com/laneconceito.oficial/" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        </div>
+    </footer>
+ 
+    <!-- Link para o arquivo JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
